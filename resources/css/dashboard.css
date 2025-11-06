@@ -1,0 +1,84 @@
+:root{
+    --brand-1: rgb(38,186,165);
+    --brand-2: rgb(55,95,122);
+}
+
+.dashboard-wrap{display:flex;min-height:80vh}
+.sidebar{width:260px;background:var(--brand-2);color:#fff;padding:1rem;transition:all .2s}
+.sidebar .brand{display:flex;align-items:center;justify-content:space-between}
+.brand-logo{height:44px}
+.sidebar .menu{margin-top:1rem}
+.sidebar .menu ul{list-style:none;padding:0}
+.sidebar a{color:#e6f0f4;text-decoration:none}
+.sidebar .menu-section{font-weight:700;margin-top:1rem;color:#cfe8e1}
+.sidebar.collapsed{width:64px}
+.sidebar.collapsed .menu li{display:none}
+.sidebar-toggle{background:transparent;border:0;color:#fff;font-size:18px}
+
+.main{flex:1;padding:2rem}
+.tables-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:.5rem}
+.table-choice{display:flex;align-items:center;gap:.5rem;background:#f6f9f8;padding:.5rem;border-radius:6px}
+.btn{display:inline-block;padding:.5rem .9rem;border-radius:6px;border:1px solid #ccc;background:#fff;color:#333;text-decoration:none}
+.btn.primary{background:var(--brand-1);color:#fff;border-color:transparent}
+.alert.success{background:#e6fff7;padding:.6rem;border-left:4px solid var(--brand-1);margin-bottom:1rem}
+
+/* activity */
+.question{font-size:clamp(2.2rem, 6vw, 3rem);margin-bottom:1.2rem;text-align:center;color:var(--brand-1);font-weight:800;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,"Helvetica Neue",Arial,"Noto Sans",sans-serif}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;align-items:stretch;grid-auto-rows:minmax(72px,auto)}
+.choice{background:#fff;padding:1rem 1.2rem;border-radius:14px;cursor:pointer;border:2px solid #e5e5e5;min-width:0;min-height:72px;text-align:center;font-size:clamp(1.35rem, 3.6vw, 1.9rem);display:flex;align-items:center;justify-content:center;box-sizing:border-box;color:var(--brand-2);font-weight:700;line-height:1.2}
+.choice.correct{border-color:green;background:#eaffea}
+.choice.wrong{border-color:#ff6b6b;background:#ffecec}
+.status{margin-top:1rem;height:28px}
+.controls{margin-top:1rem;display:flex;gap:.5rem}
+
+/* progress bar of results */
+.progress{margin-top:1rem;display:grid;gap:.4rem;align-items:center}
+.progress .cell{height:32px;border-radius:6px;border:2px solid #ddd;display:flex;align-items:center;justify-content:center;font-weight:700}
+.progress .cell.win{background:var(--brand-1);color:#fff;border-color:var(--brand-1)}
+.progress .cell.lose{background:#ff6b6b;color:#fff;border-color:#ff6b6b}
+.progress .cell.skip{background:#efefef;color:#666}
+.progress .cell.placeholder{background:#f1f5f7;color:transparent}
+
+/* timer */
+.timer{margin:0 auto .5rem auto; text-align:center; font-weight:800; color:var(--brand-2); font-size:clamp(1.2rem, 3.5vw, 1.6rem)}
+
+/* summary */
+.summary{margin-top:1.2rem;border:1px solid #e5e5e5;border-radius:10px;padding:1rem;background:#fff}
+.summary h3{margin:0 0 .6rem 0;color:var(--brand-2)}
+.summary .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.6rem}
+.summary .card{background:#f7faf9;border-radius:8px;padding:.6rem}
+.summary .card strong{display:block;font-size:1.2rem}
+
+@media (max-width:800px){
+    .sidebar{position:fixed;left:0;top:0;bottom:0;z-index:30}
+    .main{margin-left:0;padding-top:1rem}
+}
+
+/* Focus mode for practice: no sidebar spacing, full width */
+.dashboard-wrap.focus .sidebar{display:none}
+.dashboard-wrap.focus .main{padding:1rem; width:100%}
+.dashboard-wrap.focus .question{font-size:clamp(2rem, 6vw, 2.6rem)}
+.dashboard-wrap.focus .choice{font-size:clamp(1.35rem, 4.5vw, 1.8rem)}
+
+/* Mobile optimizations to prevent overlap */
+@media (max-width: 600px){
+    .choices{grid-template-columns:repeat(2, 1fr);gap:.8rem}
+    .choice{min-height:64px;padding:.9rem 1rem}
+}
+@media (max-width: 380px){
+    .choices{grid-template-columns:1fr}
+}
+.dashboard-wrap.focus .controls{position:sticky;bottom:0;background:#fff;padding:.5rem 0}
+
+/* Floating action button for menu */
+.fab{position:fixed;left:1rem;bottom:1rem;background:var(--brand-2);color:#fff;border:none;border-radius:50%;width:48px;height:48px;font-size:22px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.2);z-index:50}
+
+/* Drawer styles for practice menu */
+.drawer{position:fixed;left:0;top:0;bottom:0;width:280px;background:#fff;box-shadow:2px 0 12px rgba(0,0,0,.15);transform:translateX(-100%);transition:transform .2s ease;z-index:60;padding:1rem}
+.drawer.open{transform:translateX(0)}
+.drawer-header{display:flex;align-items:center;justify-content:space-between}
+.drawer-close{background:transparent;border:none;font-size:24px;line-height:1}
+.drawer .menu{margin-top:1rem}
+.drawer .menu ul{list-style:none;padding:0}
+.drawer .menu a{color:var(--brand-2);text-decoration:none}
+.drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:55}

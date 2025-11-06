@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="rgb(38,186,165)"/>
+      <stop offset="100%" stop-color="rgb(55,95,122)"/>
+    </linearGradient>
+  </defs>
+  <circle cx="100" cy="100" r="96" fill="url(#g)"/>
+  <circle cx="100" cy="100" r="90" fill="#ffffff"/>
+  <circle cx="100" cy="100" r="80" fill="url(#g)"/>
+  <g fill="#ffffff" font-family="Segoe UI, Roboto, Arial" font-weight="700" font-size="72" text-anchor="middle" dominant-baseline="central">
+    <text x="100" y="100">T</text>
+  </g>
+</svg>
