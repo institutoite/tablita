@@ -1,0 +1,7 @@
+:root{
+	--brand-1: rgb(38,186,165);
+	--brand-2: rgb(55,95,122);
+}
+
+.btn{display:inline-block;padding:.5rem .9rem;border-radius:6px;border:1px solid #ccc;background:#fff;color:#333;text-decoration:none;cursor:pointer}
+.btn.primary{background:var(--brand-1);color:#fff;border-color:transparent}

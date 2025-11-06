@@ -6,6 +6,10 @@ use App\Http\Controllers\Auth\PhoneAuthController;
 use App\Http\Controllers\Auth\PhoneRegisterController;
 use App\Http\Controllers\Auth\PhonePasswordResetController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\Debug\WhatsAppTestController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\SectionsController;
+use App\Http\Controllers\LeaderboardController;
 
 /*
 |--------------------------------------------------------------------------
@@ -19,9 +23,7 @@ use App\Http\Controllers\DashboardController;
 */
 
 Route::get('/', function () {
-    return Auth::check()
-        ? redirect()->route('dashboard')
-        : redirect()->route('login.phone.password.show');
+    return view('welcome');
 });
 
 // Dashboard protegido
@@ -29,6 +31,24 @@ Route::get('/dashboard', [DashboardController::class, 'index'])->middleware('aut
 Route::post('/dashboard/practice-tables', [DashboardController::class, 'savePracticeTables'])->middleware('auth')->name('dashboard.practice.save');
 Route::get('/dashboard/multiplication', [DashboardController::class, 'multiplication'])->middleware('auth')->name('dashboard.multiplication');
 Route::post('/dashboard/multiplication/submit', [DashboardController::class, 'submitMultiplication'])->middleware('auth')->name('dashboard.multiplication.submit');
+
+// Perfil de usuario (ver/editar apodo y avatar)
+Route::middleware('auth')->group(function(){
+    Route::get('/profile', [ProfileController::class, 'show'])->name('profile.show');
+    Route::post('/profile', [ProfileController::class, 'update'])->name('profile.update');
+});
+
+// Secciones informativas
+Route::get('/s/{slug}', [SectionsController::class, 'show'])->name('sections.show');
+
+// Ranking mundial por juego
+Route::get('/leaderboard/{slug?}', [LeaderboardController::class, 'index'])->name('leaderboard.index');
+
+// Ruta de prueba para WhatsApp Cloud API (requiere login). Ejemplo:
+// /whatsapp/test?to=5917XXXXXXXX&mode=cloud
+Route::get('/whatsapp/test', [WhatsAppTestController::class, 'send'])
+    ->middleware(['auth', 'throttle:3,1'])
+    ->name('whatsapp.test');
 
 // Login por teléfono con WhatsApp
 Route::get('/login-phone', [PhoneAuthController::class, 'showForm'])->name('phone.login.show');

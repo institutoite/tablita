@@ -18,6 +18,9 @@ return new class extends Migration {
             $table->unsignedInteger('average_ms_per_question');
             $table->unsignedTinyInteger('grade_percent');
             $table->json('tables_used')->nullable();
+            // Modo con tiempo y configuración por pregunta
+            $table->boolean('timed')->default(false);
+            $table->unsignedInteger('per_question_ms')->default(10000);
             $table->timestamp('started_at')->nullable();
             $table->timestamp('ended_at')->nullable();
             $table->timestamps();

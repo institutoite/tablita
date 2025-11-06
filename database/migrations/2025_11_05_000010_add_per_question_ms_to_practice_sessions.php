@@ -7,19 +7,11 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration {
     public function up(): void
     {
-        Schema::table('practice_sessions', function (Blueprint $table) {
-            if (!Schema::hasColumn('practice_sessions', 'per_question_ms')) {
-                $table->unsignedInteger('per_question_ms')->default(10000)->after('timed');
-            }
-        });
+        // No-op: 'per_question_ms' se define en la migración base de practice_sessions
     }
 
     public function down(): void
     {
-        Schema::table('practice_sessions', function (Blueprint $table) {
-            if (Schema::hasColumn('practice_sessions', 'per_question_ms')) {
-                $table->dropColumn('per_question_ms');
-            }
-        });
+        // No-op
     }
 };

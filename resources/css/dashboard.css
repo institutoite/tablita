@@ -50,8 +50,10 @@
 .summary .card strong{display:block;font-size:1.2rem}
 
 @media (max-width:800px){
-    .sidebar{position:fixed;left:0;top:0;bottom:0;z-index:30}
+    /* En móvil ocultamos la barra lateral y usamos el drawer + FAB */
+    .sidebar{display:none}
     .main{margin-left:0;padding-top:1rem}
+    .fab{display:flex}
 }
 
 /* Focus mode for practice: no sidebar spacing, full width */
@@ -82,3 +84,25 @@
 .drawer .menu ul{list-style:none;padding:0}
 .drawer .menu a{color:var(--brand-2);text-decoration:none}
 .drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:55}
+
+/* Nivel chips & bloqueado */
+.level-chip{display:inline-flex;align-items:center;justify-content:center;padding:.25rem .5rem;border-radius:999px;border:1px solid #cfe; background:#eff7f6;color:#246}
+.level-chip.current{background:var(--brand-1);color:#fff;border-color:transparent}
+.level-chip.locked{opacity:.4;pointer-events:none}
+
+/* Dots progreso por tabla */
+.dot{width:10px;height:10px;border-radius:50%;background:#e1e7ea;display:inline-block}
+.dot.done{background:var(--brand-1)}
+
+/* Pairs grid (nivel 2) */
+.pairs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.6rem}
+.tile{background:#fff;padding:1rem;border-radius:12px;border:2px solid #e5e5e5;cursor:pointer;min-height:64px;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--brand-2);user-select:none}
+.tile.q{background:#f6fbfa}
+.tile.a{background:#fbf9f6}
+.tile.selected{outline:3px solid #88d4c2}
+.tile.match{border-color:green;background:#eaffea;color:#2a6}
+.tile.wrong{border-color:#ff6b6b;background:#ffecec}
+
+/* Overlay de completado */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:90}
+.overlay .overlay-content{background:#fff;border-radius:12px;padding:1rem 1.2rem;max-width:520px;text-align:center}

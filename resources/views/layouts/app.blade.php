@@ -15,9 +15,12 @@
             <strong>Tably</strong>
         </div>
 
-        <div>
+        <div style="display:flex;gap:1rem;align-items:center">
             @auth
-                <span style="margin-right:1rem">{{ auth()->user()->phone ?? auth()->user()->email }}</span>
+                <a href="{{ route('profile.show') }}" title="Perfil" style="display:inline-flex;align-items:center;gap:.5rem;color:#fff;text-decoration:none">
+                    <img src="{{ auth()->user()->avatar_url ?? asset('images/avatar.svg') }}" alt="Avatar" style="width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.7)" />
+                    <span style="display:inline-block;max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ auth()->user()->nickname ?? auth()->user()->phone ?? auth()->user()->email }}</span>
+                </a>
                 <form method="POST" action="{{ route('logout') }}" style="display:inline">
                     @csrf
                     <button class="btn" type="submit">Cerrar sesión</button>

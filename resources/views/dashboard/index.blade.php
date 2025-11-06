@@ -16,6 +16,25 @@
         </nav>
     </aside>
 
+    <!-- Botón flotante para abrir menú en móvil -->
+    <button id="practice-menu-toggle" class="fab" aria-label="Mostrar menú" title="Menú">☰</button>
+
+    <!-- Cajón de navegación reutilizable en móvil -->
+    <aside id="practice-drawer" class="drawer" aria-hidden="true">
+        <div class="drawer-header">
+            <strong>Menú</strong>
+            <button id="practice-menu-close" class="drawer-close" aria-label="Cerrar">×</button>
+        </div>
+        <nav class="menu">
+            <ul>
+                <li class="menu-section">Juegos</li>
+                <li><a href="{{ route('dashboard') }}">Panel</a></li>
+                <li><a href="{{ route('dashboard.multiplication') }}">Tabla de multiplicar</a></li>
+            </ul>
+        </nav>
+    </aside>
+    <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+
     <main class="main">
         <h1 style="text-align:center;">Panel de usuario</h1>
 
@@ -28,7 +47,7 @@
             <form method="POST" action="{{ route('dashboard.practice.save') }}">
                 @csrf
                 <div class="tables-grid">
-                    @for($i = 1; $i <= 12; $i++)
+                    @for($i = 1; $i <= 11; $i++)
                         <label class="table-choice">
                             <input type="checkbox" name="tables[]" value="{{ $i }}" {{ in_array($i, $selected) ? 'checked' : '' }} />
                             {{ $i }}
@@ -54,9 +73,38 @@
                 <div style="margin-top:1rem;">
                     <button class="btn primary">Guardar preferencias</button>
                     <a class="btn" href="{{ route('dashboard.multiplication') }}">Practicar ahora</a>
+                    <a class="btn" href="{{ route('leaderboard.index', 'multiplication') }}">Ver ranking</a>
                 </div>
             </form>
         </section>
+
+        @if(!empty($medals['tables']) || !empty($medals['masters']))
+        <section class="achievements" style="margin-top:2rem">
+            <h2>Medallas conseguidas</h2>
+            @if(!empty($medals['masters']))
+                <h3>Maestr@ por nivel</h3>
+                <div class="grid">
+                    @foreach($medals['masters'] as $m)
+                        <div class="card">
+                            <strong>Nivel {{ $m['level'] }}</strong>
+                            <span>{{ $m['name'] }}</span>
+                        </div>
+                    @endforeach
+                </div>
+            @endif
+            @if(!empty($medals['tables']))
+                <h3>Por tabla y nivel</h3>
+                <div class="grid">
+                    @foreach($medals['tables'] as $m)
+                        <div class="card">
+                            <strong>Nivel {{ $m['level'] }} · Tabla {{ $m['table'] }}</strong>
+                            <span>{{ $m['name'] }}</span>
+                        </div>
+                    @endforeach
+                </div>
+            @endif
+        </section>
+        @endif
     </main>
 </div>
 

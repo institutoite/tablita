@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
+use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Support\Facades\Storage;
 
 class User extends Authenticatable
 {
@@ -23,6 +25,8 @@ class User extends Authenticatable
         'password',
         'phone',
         'phone_verified_at',
+        'nickname',
+        'avatar_path',
     ];
 
     /**
@@ -54,5 +58,12 @@ class User extends Authenticatable
     public function validationCodes()
     {
         return $this->hasMany(\App\Models\ValidationCode::class);
+    }
+
+    protected function avatarUrl(): Attribute
+    {
+        return Attribute::get(function () {
+            return $this->avatar_path ? Storage::url($this->avatar_path) : null;
+        });
     }
 }

@@ -103,7 +103,7 @@ class WhatsAppService
             ];
         }
 
-        // Construye un mensaje de template con un parámetro (el código) y opcionalmente el nombre de la app
+        // Construye un mensaje de template con parámetros según configuración
         $payload = [
             'messaging_product' => 'whatsapp',
             'to' => $toPhoneE164,
@@ -111,15 +111,38 @@ class WhatsAppService
             'template' => [
                 'name' => $template,
                 'language' => [ 'code' => $lang ],
-                'components' => [
-                    [
-                        'type' => 'body',
-                        'parameters' => [
-                            ['type' => 'text', 'text' => $code],
-                            ['type' => 'text', 'text' => $appName],
-                        ],
-                    ],
-                ],
+                'components' => [],
+            ],
+        ];
+
+        $firstParamText = $code;
+        if (!Config::get('whatsapp.include_app_name_parameter', true) && Config::get('whatsapp.include_app_in_code', false)) {
+            // La plantilla sólo admite un parámetro, pero el usuario quiere incluir el nombre de la app
+            $firstParamText = $code . ' - ' . $appName;
+        }
+        $params = [ ['type' => 'text', 'text' => $firstParamText] ];
+        if (Config::get('whatsapp.include_app_name_parameter', true)) {
+            $params[] = ['type' => 'text', 'text' => $appName];
+        }
+        $payload['template']['components'][] = [
+            'type' => 'body',
+            'parameters' => $params,
+        ];
+
+        // Si la plantilla tiene botón URL con parámetro ({{1}}), añadir componente button
+        // Por defecto, usamos el código como valor del parámetro del botón 0 para satisfacer (#131008)
+        $btnParams = Config::get('whatsapp.button_url_params', []);
+        $btn0 = $btnParams[0] ?? null;
+        if ($btn0 === null) {
+            $btn0 = $code; // fallback razonable si el template espera {{1}} en el URL
+        }
+        // Añadir solo el botón 0; si necesitas más, configura WHATSAPP_BUTTON_URL1/2 y ampliamos.
+        $payload['template']['components'][] = [
+            'type' => 'button',
+            'sub_type' => 'url',
+            'index' => '0',
+            'parameters' => [
+                ['type' => 'text', 'text' => (string)$btn0],
             ],
         ];
 

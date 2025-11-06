@@ -65,13 +65,35 @@ Notas importantes:
 
 ### Migraciones
 
-Se añadió una migración para campos `phone`, `phone_verified_at`, `otp_code_hash`, `otp_expires_at` en `users`.
+Este proyecto consolida los esquemas principales en las migraciones base para facilitar instalaciones nuevas y mantenimiento por un único desarrollador.
 
-Ejecuta migraciones:
+Tablas y migraciones base:
+
+- `users` (2014_10_12_000000_create_users_table.php):
+	- Básicos: `name`, `email`, `email_verified_at`, `password`, `remember_token`, timestamps
+	- Perfil: `nickname` (nullable), `avatar_path` (nullable)
+	- Teléfono/OTP: `phone` (nullable, unique), `phone_verified_at` (nullable), `otp_code_hash` (nullable), `otp_expires_at` (nullable)
+	- Preferencias de práctica: `practice_tables` (json, nullable), `practice_timed` (bool, default false), `practice_time_ms` (uint, default 10000)
+- `validation_codes` (2025_11_05_000000_create_validation_codes_table.php):
+	- Incluye `inbound_verified_at` en la propia creación
+- `practice_sessions` (2025_11_05_000005_create_practice_sessions_table.php):
+	- Incluye `timed` y `per_question_ms` en la propia creación
+- `practice_attempts` (2025_11_05_000006_create_practice_attempts_table.php)
+
+Migraciones intermedias que antes añadían columnas a estas tablas fueron eliminadas para mantener el árbol limpio.
+
+Comandos recomendados para una instalación limpia:
 
 ```
-php artisan migrate
+php artisan migrate:fresh --seed
+php artisan storage:link
+php artisan optimize:clear
 ```
+
+Notas:
+
+- `storage:link` es necesario para servir los avatares desde `/storage/...`.
+- Si usas WhatsApp Cloud API, completa tu `.env` antes de ejecutar los seeders.
 
 ### Limitaciones y alternativas gratuitas
 
