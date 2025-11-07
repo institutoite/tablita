@@ -18,6 +18,42 @@
 .main{flex:1;padding:2rem}
 .tables-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:.5rem}
 .table-choice{display:flex;align-items:center;gap:.5rem;background:#f6f9f8;padding:.5rem;border-radius:6px}
+/* Fancy selectable tables */
+.fancy-tables{grid-template-columns:repeat(6, minmax(48px,1fr));gap:.5rem}
+.table-choice.fancy{position:relative;justify-content:center;background:#fff;border:2px solid #e5e5e5;border-radius:12px;padding:.45rem .5rem;cursor:pointer;user-select:none;transition:all .2s ease}
+.table-choice.fancy input{position:absolute;inset:0;opacity:0;pointer-events:none}
+.table-choice.fancy .num{font-weight:800;color:#245;font-size:1.1rem}
+.table-choice.fancy .state{position:absolute;right:6px;top:6px;width:10px;height:10px;border-radius:50%;background:#d9dde1;box-shadow:0 0 0 2px #fff}
+.table-choice.fancy.active{border-color:var(--brand-1);box-shadow:0 6px 14px rgba(0,0,0,.06);transform:translateY(-1px)}
+.table-choice.fancy.active .state{background:var(--brand-1)}
+
+.options-row{display:flex;align-items:center;gap:.6rem;margin-top:1rem;flex-wrap:wrap}
+.toggle-time{display:flex;align-items:center;gap:.5rem;background:#f7faf9;border:1px solid #e5e5e5;border-radius:999px;padding:.35rem .6rem}
+.toggle-time .label{font-weight:600;color:#245}
+.toggle-time .pill{background:#fff;border:1px solid #e5e5e5;border-radius:999px;padding:.2rem .5rem;font-size:.9rem;color:#456}
+.time-select{display:flex;gap:.35rem}
+.time-btn{border:1px solid #e5e5e5;background:#fff;color:#245;border-radius:8px;padding:.3rem .5rem;cursor:pointer}
+.time-btn.current{background:var(--brand-1);color:#fff;border-color:transparent}
+.actions-row{margin-top:1rem;display:flex;gap:.5rem;flex-wrap:wrap}
+
+/* Medallas embellecidas */
+.achievements.enhanced .medal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.6rem}
+.medal-card{display:flex;align-items:center;gap:.6rem;background:#fff;border:1px solid #e5e5e5;border-radius:12px;padding:.6rem .8rem}
+.medal-card .medal-ring{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#ffe082,#ffca28);color:#7a5b00;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+.medal-card.master .medal-ring{background:linear-gradient(180deg,#ffd95a,#e6b800)}
+.medal-card.table .medal-ring{background:linear-gradient(180deg,#9be7ff,#64b5f6);color:#0b497a}
+.medal-card .medal-text strong{display:block;color:#244}
+.medal-card .medal-text small{color:#456}
+
+@media (max-width: 700px){
+    /* Indicador de récord sobre niveles con mejor marca */
+    .level-dot.has-record{position:relative}
+    .level-dot.has-record:after{content:'★';position:absolute;top:-6px;right:-6px;background:#facc15;color:#222;font-size:.55rem;border-radius:50%;padding:2px 4px;line-height:1;box-shadow:0 2px 4px rgba(0,0,0,.25)}
+    .fancy-tables{grid-template-columns:repeat(5, minmax(44px,1fr))}
+}
+@media (max-width: 460px){
+    .fancy-tables{grid-template-columns:repeat(4, minmax(42px,1fr))}
+}
 .btn{display:inline-block;padding:.5rem .9rem;border-radius:6px;border:1px solid #ccc;background:#fff;color:#333;text-decoration:none}
 .btn.primary{background:var(--brand-1);color:#fff;border-color:transparent}
 .alert.success{background:#e6fff7;padding:.6rem;border-left:4px solid var(--brand-1);margin-bottom:1rem}
@@ -86,23 +122,96 @@
 .drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:55}
 
 /* Nivel chips & bloqueado */
-.level-chip{display:inline-flex;align-items:center;justify-content:center;padding:.25rem .5rem;border-radius:999px;border:1px solid #cfe; background:#eff7f6;color:#246}
-.level-chip.current{background:var(--brand-1);color:#fff;border-color:transparent}
-.level-chip.locked{opacity:.4;pointer-events:none}
+.level-chip{display:none}
 
 /* Dots progreso por tabla */
-.dot{width:10px;height:10px;border-radius:50%;background:#e1e7ea;display:inline-block}
-.dot.done{background:var(--brand-1)}
+.dot{display:none}
 
-/* Pairs grid (nivel 2) */
-.pairs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.6rem}
-.tile{background:#fff;padding:1rem;border-radius:12px;border:2px solid #e5e5e5;cursor:pointer;min-height:64px;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--brand-2);user-select:none}
-.tile.q{background:#f6fbfa}
-.tile.a{background:#fbf9f6}
+/* Pairs grid (nivel 2) - optimizado para caber en una sola pantalla en nivel 2 */
+.pairs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:.45rem}
+.tile{background:#fff;padding:.55rem .6rem;border-radius:10px;border:2px solid #e5e5e5;cursor:pointer;min-height:54px;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--brand-2);user-select:none;font-size:clamp(.85rem,2.8vw,1rem);line-height:1.1}
+.tile.q{background:#f3faf8}
+.tile.a{background:#faf7f3}
+/* (Las variantes de color fueron ajustadas arriba para tonos más suaves con menor tamaño) */
 .tile.selected{outline:3px solid #88d4c2}
 .tile.match{border-color:green;background:#eaffea;color:#2a6}
 .tile.wrong{border-color:#ff6b6b;background:#ffecec}
+/* Animación de parpadeo para error en parejas */
+.tile.wrong-anim{animation:flashWrong .35s ease-in-out 2}
+@keyframes flashWrong{0%{background:#ffecec}50%{background:#ffd2d2}100%{background:#ffecec}}
+/* Indicación sutil después de reset para invitar a reintentar */
+.tile.reset-hint{box-shadow:0 0 0 3px rgba(38,186,165,.18)}
 
 /* Overlay de completado */
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:90}
-.overlay .overlay-content{background:#fff;border-radius:12px;padding:1rem 1.2rem;max-width:520px;text-align:center}
+.overlay[hidden]{display:none !important}
+.overlay .overlay-content{background:#fff;border-radius:14px;padding:1rem 1.2rem;max-width:min(92vw, 680px);text-align:center;box-shadow:0 12px 36px rgba(0,0,0,.25)}
+/* Estilo del resumen dentro del modal */
+.overlay .summary{border:0;background:transparent;padding:0}
+.overlay .summary h3{font-size:1.25rem;margin-bottom:.85rem}
+.overlay .summary .card strong{font-size:1.35rem}
+.grade-ring{position:relative;width:140px;height:140px;margin:.5rem auto 1rem;}
+.grade-ring .ring{width:100%;height:100%;border-radius:50%;background:conic-gradient(var(--ring-color,#1bbb85) calc(var(--percent,0)*1%), #f1f5f7 0);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.12), inset 0 0 0 4px #fff;transition:background .6s ease}
+.grade-ring .value{font-size:2.1rem;font-weight:800;color:#244;letter-spacing:-1px}
+.summary .grid{margin-top:.5rem}
+.summary.performance-good .grade-ring .value{color:#0a8f62}
+.summary.performance-medium .grade-ring .value{color:#a87700}
+.summary.performance-low .grade-ring .value{color:#c0392b}
+.summary.performance-good .ring{--ring-color:#1bbb85}
+.summary.performance-medium .ring{--ring-color:#ffbf3a}
+.summary.performance-low .ring{--ring-color:#ff6b6b}
+.overlay.fade-in{animation:fadeIn .35s ease forwards}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* Récords por nivel */
+.record-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem;margin-bottom:1.2rem}
+.record-card{background:#fff;border:1px solid #e5e5e5;border-radius:.6rem;padding:.5rem .6rem;display:flex;flex-direction:column;gap:.4rem;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.record-card.empty{opacity:.45}
+.record-head{font-weight:600;font-size:.8rem;color:#374151}
+.record-body{display:grid;grid-template-columns:repeat(3,1fr);gap:.25rem;align-items:center;text-align:center;font-size:.6rem}
+.record-body strong{display:block;font-size:.85rem;color:#111}
+/* Badge para nuevo récord en resumen */
+.record-badge{background:#facc15;color:#222;font-weight:600;padding:.35rem .6rem;border-radius:1rem;font-size:.7rem;display:inline-block;box-shadow:0 2px 4px rgba(0,0,0,.15);animation:popIn .4s ease}
+@keyframes popIn{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.05);opacity:1}100%{transform:scale(1);}}
+/* Confetti celebration */
+.confetti{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;width:10px;height:14px;background:var(--c,#f6ae2d);opacity:0;transform:translateY(-20px) rotate(0deg);animation:drop 1.6s ease-out forwards, spin 1.6s linear forwards}
+@keyframes drop{to{opacity:1;transform:translateY(120%) rotate(var(--r,120deg))}}
+@keyframes spin{to{transform:translateY(120%) rotate(calc(var(--r,120deg) + 360deg))}}
+
+/* Top zone: crowns in a full-width grid and levels pinned on the top-right */
+.top-wrap{position:relative;margin-bottom:.6rem}
+.crown-grid{display:grid;grid-template-columns:repeat(11, 1fr);gap:6px;overflow:visible}
+.crown{--ring-bg: rgba(255, 99, 99, .25); --ring-fill: #1bbb85; width:100%;aspect-ratio:1/1;border-radius:50%;background:
+    conic-gradient(var(--ring-fill) var(--p,0%), var(--ring-bg) 0);
+    display:grid;place-items:center;transition: background .3s ease; position:relative}
+.crown .inner{width:74%;height:74%;border-radius:50%;background:#fff;color:#245;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 2px rgba(0,0,0,.04);font-size:clamp(10px, 2.6vw, 14px)}
+.crown .badge{position:absolute;right:-6%;top:-6%;width:28%;height:28%;border-radius:50%;background:linear-gradient(180deg,#ffd95a,#e6b800);color:#6e4;display:none;align-items:center;justify-content:center;font-size:70%;line-height:1;box-shadow:0 2px 6px rgba(0,0,0,.18), inset 0 0 0 1px rgba(0,0,0,.05);z-index:1;pointer-events:none}
+.crown.has-badge .badge{display:flex}
+
+.levels-compact{position:absolute;right:0;top:-8px;display:flex;gap:.35rem;align-items:center}
+.level-dot{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;background:#eef7f5;color:#246;border:1px solid #cfe;opacity:.55}
+.level-dot.current{background:var(--brand-1);color:#fff;border-color:transparent;opacity:1}
+.level-dot.locked{opacity:.25;pointer-events:none;filter:grayscale(1)}
+/* Indicador de récord sobre niveles con mejor marca */
+.level-dot.has-record{position:relative}
+.level-dot.has-record:after{content:'★';position:absolute;top:-6px;right:-6px;background:#facc15;color:#222;font-size:.55rem;border-radius:50%;padding:2px 4px;line-height:1;box-shadow:0 2px 4px rgba(0,0,0,.25)}
+
+/* Variante topbar: niveles por encima del título, alineados a la derecha */
+.levels-compact.levels-topbar{position:static;display:flex;justify-content:flex-end;gap:.35rem;margin-bottom:.35rem}
+
+@media (max-width: 700px){
+    .crown-grid{gap:5px}
+    /* Estilos cuando los niveles están dentro del top (modo absoluto) */
+    .levels-compact{top:2px;right:2px;z-index:2;background:rgba(255,255,255,.7);backdrop-filter:saturate(120%) blur(2px);border-radius:999px;padding:2px 4px}
+    /* En topbar, mantenemos alineación a la derecha sin ocupar demasiado espacio */
+    .levels-compact.levels-topbar{position:static;justify-content:flex-end;background:rgba(255,255,255,.7);backdrop-filter:saturate(120%) blur(2px);border-radius:999px;padding:2px 4px}
+    .level-dot{width:24px;height:24px;font-size:11px}
+}
+@media (max-width: 460px){
+    .crown-grid{gap:4px}
+    /* En topbar, mantener posición estática */
+    .levels-compact.levels-topbar{position:static}
+    .levels-compact{top:2px;right:2px}
+    .level-dot{width:22px;height:22px;font-size:10px}
+}

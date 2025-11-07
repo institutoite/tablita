@@ -10,6 +10,7 @@ use App\Http\Controllers\Debug\WhatsAppTestController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SectionsController;
 use App\Http\Controllers\LeaderboardController;
+use App\Http\Controllers\PracticeSessionController;
 
 /*
 |--------------------------------------------------------------------------
@@ -29,8 +30,11 @@ Route::get('/', function () {
 // Dashboard protegido
 Route::get('/dashboard', [DashboardController::class, 'index'])->middleware('auth')->name('dashboard');
 Route::post('/dashboard/practice-tables', [DashboardController::class, 'savePracticeTables'])->middleware('auth')->name('dashboard.practice.save');
+Route::post('/dashboard/reset-level', [DashboardController::class, 'resetLevel'])->middleware('auth')->name('dashboard.level.reset');
 Route::get('/dashboard/multiplication', [DashboardController::class, 'multiplication'])->middleware('auth')->name('dashboard.multiplication');
 Route::post('/dashboard/multiplication/submit', [DashboardController::class, 'submitMultiplication'])->middleware('auth')->name('dashboard.multiplication.submit');
+// Detalle de sesión de práctica
+Route::get('/sessions/{id}', [PracticeSessionController::class, 'show'])->middleware('auth')->name('sessions.show');
 
 // Perfil de usuario (ver/editar apodo y avatar)
 Route::middleware('auth')->group(function(){

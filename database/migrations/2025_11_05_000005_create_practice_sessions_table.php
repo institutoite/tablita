@@ -10,6 +10,8 @@ return new class extends Migration {
         Schema::create('practice_sessions', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            // Nivel en el que se jugó la sesión (para modo mejorar y ranking específico por nivel)
+            $table->unsignedTinyInteger('level_number')->default(1);
             $table->unsignedInteger('total_questions');
             $table->unsignedInteger('correct_count');
             $table->unsignedInteger('wrong_count');

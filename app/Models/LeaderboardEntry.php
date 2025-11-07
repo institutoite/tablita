@@ -15,4 +15,9 @@ class LeaderboardEntry extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    public function practiceSession()
+    {
+        return $this->belongsTo(PracticeSession::class, 'practice_session_id');
+    }
 }

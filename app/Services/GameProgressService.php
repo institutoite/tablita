@@ -8,6 +8,7 @@ use App\Models\LeaderboardEntry;
 use App\Models\PracticeSession;
 use App\Models\User;
 use App\Models\UserAchievement;
+use App\Models\UserLevelBest;
 use App\Models\UserGameTableProgress;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
@@ -232,5 +233,56 @@ class GameProgressService
             'grade_percent' => $session->grade_percent,
             'duration_ms' => $session->duration_ms,
         ]);
+    }
+
+    /**
+     * Registra el mejor resultado por nivel (score, nota y tiempo) sólo si mejora el actual.
+     * Retorna array con bandera 'improved' y el registro actualizado.
+     */
+    public function upsertLevelBest(User $user, Game $game, PracticeSession $session): array
+    {
+        $level = (int) ($session->level_number ?? 1);
+        $score = max(0, (int) ($session->grade_percent * 1000) - (int) $session->average_ms_per_question);
+
+        $row = UserLevelBest::where('user_id',$user->id)
+            ->where('game_id',$game->id)
+            ->where('level_number',$level)
+            ->first();
+
+        $improved = false;
+        if (!$row) {
+            $row = UserLevelBest::create([
+                'user_id' => $user->id,
+                'game_id' => $game->id,
+                'level_number' => $level,
+                'best_score' => $score,
+                'best_grade_percent' => (int) $session->grade_percent,
+                'best_duration_ms' => (int) $session->duration_ms,
+                'best_session_id' => $session->id,
+            ]);
+            $improved = true;
+        } else {
+            // Mejor si mayor score; empate de score: mayor nota; si empata nota: menor tiempo
+            $isBetter = false;
+            if ($score > $row->best_score) {
+                $isBetter = true;
+            } elseif ($score === (int)$row->best_score) {
+                if ((int)$session->grade_percent > (int)$row->best_grade_percent) {
+                    $isBetter = true;
+                } elseif ((int)$session->grade_percent === (int)$row->best_grade_percent && (int)$session->duration_ms < (int)$row->best_duration_ms) {
+                    $isBetter = true;
+                }
+            }
+            if ($isBetter) {
+                $row->best_score = $score;
+                $row->best_grade_percent = (int) $session->grade_percent;
+                $row->best_duration_ms = (int) $session->duration_ms;
+                $row->best_session_id = $session->id;
+                $row->save();
+                $improved = true;
+            }
+        }
+
+        return ['improved' => $improved, 'best' => $row];
     }
 }
