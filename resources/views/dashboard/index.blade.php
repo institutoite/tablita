@@ -197,7 +197,6 @@
 @endsection
 
 @section('styles')
-    @vite('resources/css/dashboard.css')
     <style>
         .history-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.75rem;margin-top:.5rem}
         .history-card{background:#193040;padding:.65rem .75rem;border-radius:.7rem;display:flex;flex-direction:column;gap:.5rem;box-shadow:0 2px 4px rgba(0,0,0,.35);font-size:.83rem;position:relative;overflow:hidden;color:#e5f1f9}
@@ -228,5 +227,4 @@
 @endsection
 
 @section('scripts')
-    @vite('resources/js/dashboard.js')
 @endsection

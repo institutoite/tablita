@@ -71,7 +71,6 @@
 @endsection
 
 @section('styles')
-    @vite('resources/css/dashboard.css')
     <style>
         /* Paleta base */
         :root{ --teal: rgb(38,186,165); --blue: rgb(55,95,122); }
@@ -131,7 +130,6 @@
 @endsection
 
 @section('scripts')
-    @vite('resources/js/dashboard.js')
     <script>
     (function(){
         const list = document.querySelector('.lb-list');

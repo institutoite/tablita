@@ -114,9 +114,7 @@
 @endsection
 
 @section('styles')
-    @vite('resources/css/dashboard.css')
 @endsection
 
 @section('scripts')
-    @vite('resources/js/dashboard.js')
 @endsection
